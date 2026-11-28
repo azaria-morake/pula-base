@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import { Check, ChevronRight } from 'lucide-react';
+import type { Course } from '@/lib/types';
+
+export function CourseCard({ course }: { course: Course }) {
+  return <article className="course-card"><Link href={`/dashboard/learner/courses/${course.slug}`} className="course-cover" style={{ backgroundImage: `url('${course.image}')` }} aria-label={`Open ${course.title}`}><span className={`course-tier ${course.tier === 'Freemium' ? 'tier-free' : ''}`}>{course.tier.toUpperCase()} <i>•</i> {course.track}</span></Link><div className="course-body"><Link href={`/dashboard/learner/courses/${course.slug}`} className="course-title">{course.title}</Link><div className="tag-row">{course.tags.map((tag) => <span className="skill-tag" key={tag}>{tag}</span>)}</div><div className="progress-line"><div className="progress-track"><span style={{ width: `${course.progress}%` }}/></div><div className="progress-label"><b>{course.progress}% Complete</b>{course.verified && <span className="verified"><Check size={13}/> Verified</span>}{course.review && <span className="review-pill">Pending review</span>}</div></div><p className="course-detail">{course.detail}</p><div className="course-footer"><span>{course.updated} <span className="dot">·</span></span><Link href={course.verified ? `/dashboard/learner/portfolio` : `/dashboard/learner/courses/${course.slug}`}>{course.action} <ChevronRight size={14}/></Link></div></div></article>;
+}
