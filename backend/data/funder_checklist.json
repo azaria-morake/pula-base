@@ -1,0 +1,72 @@
+{
+  "OneSEDFA": {
+    "program_name": "OneSEDFA Township & Rural Enterprise Support",
+    "ready": true,
+    "milestones": [
+      {
+        "code": "id_certified",
+        "label": "Certified SA ID Copy & Proof of Residence (Thembisa)",
+        "completed": true
+      },
+      {
+        "code": "basic_competency",
+        "label": "pulaBase Merit Score >= 80% & Verified Practical Portfolio",
+        "completed": true
+      },
+      {
+        "code": "enterprise_plan",
+        "label": "12-Week Crop Costing & Cashflow Sheet",
+        "completed": false
+      }
+    ]
+  },
+  "NYDA": {
+    "program_name": "NYDA Grant Programme (Youth Agro-Enterprise)",
+    "ready": true,
+    "milestones": [
+      {
+        "code": "youth_verification",
+        "label": "Youth Eligibility (18–35) & Pitch Readiness",
+        "completed": true
+      },
+      {
+        "code": "qr_portfolio",
+        "label": "Publicly Verifiable QR Competency Certificates",
+        "completed": true
+      }
+    ]
+  },
+  "GEP": {
+    "program_name": "Gauteng Enterprise Propeller (Township Agribusiness)",
+    "ready": false,
+    "milestones": [
+      {
+        "code": "gauteng_site",
+        "label": "Verified Thembisa Growing Plot & Tenure Memorandum",
+        "completed": true
+      },
+      {
+        "code": "coop_or_ptyltd",
+        "label": "CIPC Entity or Cooperative Registration",
+        "completed": false
+      }
+    ]
+  },
+  "Municipal_COA": {
+    "program_name": "Municipal Certificate of Acceptability (Fresh Produce Handling)",
+    "ready": false,
+    "milestones": [
+      {
+        "code": "clean_water_wash",
+        "label": "Potable Rinse & Pack Hygiene Protocol",
+        "completed": true
+      },
+      {
+        "code": "hub_stall_inspection",
+        "label": "Thembisa Base Retail Stall Environmental Health Sign-Off",
+        "completed": false
+      }
+    ]
+  }
+}
+

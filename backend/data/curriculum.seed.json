@@ -1,0 +1,327 @@
+[
+  {
+    "slug": "intro-to-agriculture",
+    "title": "Intro to Agriculture",
+    "tier": "FREEMIUM",
+    "category_label": "Foundational",
+    "cover_image_url": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Agro-Ecology", "Food Systems"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "South African Micro-Climates & Seasonal Planting Windows",
+        "content_markdown": "## Understanding Highveld & Township Growing Seasons\nLearn frost windows, sun exposure mapping, and water harvesting basics for productive small-plot food gardens.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Crop Families, Rotation & Companion Planting",
+        "content_markdown": "## Preventing Soil Depletion\nRotate heavy feeders (leafy brassicas/spinach) with legumes and root crops to break pest cycles naturally.",
+        "video_url": null
+      },
+      {
+        "order_index": 3,
+        "title": "Plot Layout & Field Observation Log",
+        "content_markdown": "## Practical Plot Assessment\nMeasure sun hours, drainage slope, and water access before staking your first beds.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "site_sketch",
+        "label": "Sun & Drainage Site Sketch",
+        "max_points": 50,
+        "observable_standard": "Clear photo or sketch showing north orientation, water point, and drainage direction."
+      },
+      {
+        "criterion_code": "rotation_plan",
+        "label": "3-Season Crop Rotation Plan",
+        "max_points": 50,
+        "observable_standard": "Correctly alternates leafy feeders, legumes, and root crops."
+      }
+    ]
+  },
+  {
+    "slug": "understanding-land-ownership-tenure",
+    "title": "Understanding Land Ownership & Tenure",
+    "tier": "FREEMIUM",
+    "category_label": "Foundational",
+    "cover_image_url": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Land Rights", "Leasing"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "Municipal, School, Church & Communal Land Access",
+        "content_markdown": "## Unlocking Idle Arable Land\nHow township growers secure written permission-to-occupy (PTO) and short-term community land-use agreements.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Drafting Simple Plot Lease & Water-Sharing Agreements",
+        "content_markdown": "## Protecting Your Harvest Investment\nKey clauses every grower needs before investing compost, seedlings, and labour into borrowed land.",
+        "video_url": null
+      },
+      {
+        "order_index": 3,
+        "title": "Tenure Proof for Grant & Hub Applications",
+        "content_markdown": "## Funder Documentation Standards\nAligning your land-use letter with OneSEDFA, NYDA, and GEP site verification requirements.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "tenure_classification",
+        "label": "Site Tenure Classification",
+        "max_points": 50,
+        "observable_standard": "Accurately identifies land owner category, boundaries, and municipal ward."
+      },
+      {
+        "criterion_code": "use_agreement_check",
+        "label": "Completed Draft Land-Use Memorandum",
+        "max_points": 50,
+        "observable_standard": "Includes duration, water access terms, and harvest rights."
+      }
+    ]
+  },
+  {
+    "slug": "spinach-production",
+    "title": "Spinach Production",
+    "tier": "BASIC",
+    "category_label": "Practical",
+    "cover_image_url": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Site Prep", "Continuous Harvesting"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "Site Selection & Raised Soil Bed Preparation",
+        "content_markdown": "## Preparing High-Yield Swiss Chard / Spinach Beds\nLoosen soil to 30 cm depth, incorporate cured compost, and shape level 1 m wide beds with clear walkways.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Seedling Transplanting, Row Spacing & Mulching",
+        "content_markdown": "## Stand Density & Moisture Retention\nSpace seedlings 25 cm within rows and 30 cm between rows, then mulch 3–5 cm deep keeping stems clear.",
+        "video_url": null
+      },
+      {
+        "order_index": 3,
+        "title": "Irrigation Scheduling & Organic Pest Scouting",
+        "content_markdown": "## Canopy Health Management\nInspect leaf undersides twice weekly for aphids and leaf miners; water deeply at soil level early morning.",
+        "video_url": null
+      },
+      {
+        "order_index": 4,
+        "title": "Continuous Outer-Leaf Harvesting Technique",
+        "content_markdown": "## Harvesting for Repeat Weekly Cashflow\nCut mature outer leaves cleanly 2 cm above the base while leaving the central growing crown intact.",
+        "video_url": null
+      },
+      {
+        "order_index": 5,
+        "title": "Post-Harvest Rinse, Bunching & Hub Grading",
+        "content_markdown": "## Retail Stall Presentation\nCool-water rinse, uniform bunch weight, and cold-shade holding for Thembisa Base retail stalls.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "soil_prep",
+        "label": "Soil & Bed Preparation",
+        "max_points": 25,
+        "observable_standard": "Clear bed borders, weed-free soil, visible organic mulch."
+      },
+      {
+        "criterion_code": "plant_spacing",
+        "label": "Crop Spacing & Stand Density",
+        "max_points": 25,
+        "observable_standard": "Even row spacing without overcrowding."
+      },
+      {
+        "criterion_code": "crop_health",
+        "label": "Crop Health & Maintenance",
+        "max_points": 25,
+        "observable_standard": "Healthy foliage with minimal pest or nutrient stress."
+      },
+      {
+        "criterion_code": "harvest_technique",
+        "label": "Proper Harvest Technique",
+        "max_points": 25,
+        "observable_standard": "Video demonstrates outer-leaf harvest leaving crown intact."
+      }
+    ]
+  },
+  {
+    "slug": "compost-production-organic-fertilisation",
+    "title": "Compost Production & Organic Fertilisation",
+    "tier": "BASIC",
+    "category_label": "Practical",
+    "cover_image_url": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Organic Waste", "Soil Health"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "Sourcing Township Greens & Browns (C:N Balance)",
+        "content_markdown": "## Turning Market Trim & Dry Leaves into Black Gold\nTarget a 30:1 carbon-to-nitrogen balance using dry grass/cardboard and fresh vegetable trimmings.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Heap Sizing & Aerobic Layering",
+        "content_markdown": "## Building a 1m x 1m x 1m Thermal Pile\nLayer coarse twigs at the base for airflow, alternating moist greens, dry browns, and thin topsoil inoculant.",
+        "video_url": null
+      },
+      {
+        "order_index": 3,
+        "title": "Material Mixing, Moisture Squeeze Test & Turning",
+        "content_markdown": "## Managing Heat & Moisture\nPerform the hand-squeeze moisture test (damp sponge, no dripping) and turn core-to-outside every 7 days.",
+        "video_url": null
+      },
+      {
+        "order_index": 4,
+        "title": "Curing, Sieving & Field Application Rates",
+        "content_markdown": "## Confirming Finished Compost Maturity\nDark, crumbly texture with earthy forest smell and ambient temperature prior to bed incorporation.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "cn_feedstock",
+        "label": "Carbon-to-Nitrogen Feedstock Prep",
+        "max_points": 25,
+        "observable_standard": "Visible separation and shredding of clean green and brown inputs free of plastics/glass."
+      },
+      {
+        "criterion_code": "pile_construction",
+        "label": "Aerobic Pile Layering & Dimensions",
+        "max_points": 25,
+        "observable_standard": "Minimum 1 cubic metre heap with coarse aeration base and clear alternating layers."
+      },
+      {
+        "criterion_code": "moisture_temp",
+        "label": "Moisture Squeeze & Thermal Monitoring",
+        "max_points": 25,
+        "observable_standard": "Video shows damp-sponge squeeze test without excess runoff and core warmth check."
+      },
+      {
+        "criterion_code": "finished_humus",
+        "label": "Cured Compost Texture & Bed Top-Dressing",
+        "max_points": 25,
+        "observable_standard": "Sieved dark humus applied evenly to prepared crop bed."
+      }
+    ]
+  },
+  {
+    "slug": "agricultural-business-planning",
+    "title": "Agricultural Business Planning",
+    "tier": "PREMIUM",
+    "category_label": "Enterprise",
+    "cover_image_url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Unit Economics", "Grant Readiness"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "Enterprise Costing & Per-Bunch Unit Economics",
+        "content_markdown": "## Knowing Your True Cost per Bunch\nCalculate seedling, compost, water, packaging, and Hub stall fee inputs against target retail margins.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Staggered Planting Schedules for Weekly Cashflow",
+        "content_markdown": "## Continuous Supply Planning\nStagger nursery trays every 2 weeks so your Thembisa Base stall never runs out of Grade-A stock.",
+        "video_url": null
+      },
+      {
+        "order_index": 3,
+        "title": "Bookkeeping, Mobile Payments & Reinvestment",
+        "content_markdown": "## Simple Cashbook Discipline\nSeparate household spending from farm working capital to build verifiable 3-month trading records.",
+        "video_url": null
+      },
+      {
+        "order_index": 4,
+        "title": "Packaging Your OneSEDFA, NYDA & GEP Funding Pitch",
+        "content_markdown": "## Turning QR Certificates into Grant Readiness\nCombine verified production proof, unit-cost tables, and off-take records into a funder-ready dossier.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "unit_cost_sheet",
+        "label": "Input Cost & Gross Margin Table",
+        "max_points": 25,
+        "observable_standard": "Complete per-bed input breakdown with realistic yield and break-even price."
+      },
+      {
+        "criterion_code": "planting_calendar",
+        "label": "12-Week Staggered Harvest Calendar",
+        "max_points": 25,
+        "observable_standard": "Shows nursery sowing, transplant, and weekly harvest volumes."
+      },
+      {
+        "criterion_code": "cashflow_projection",
+        "label": "6-Month Cashflow & Working Capital Plan",
+        "max_points": 25,
+        "observable_standard": "Accounts for seasonal dips, input restocking, and transport/stall levies."
+      },
+      {
+        "criterion_code": "funder_dossier",
+        "label": "Grant & Compliance Dossier Alignment",
+        "max_points": 25,
+        "observable_standard": "Matches OneSEDFA/NYDA/GEP checklist milestones with verifiable evidence."
+      }
+    ]
+  },
+  {
+    "slug": "intro-to-soil-science",
+    "title": "Introduction to Soil Science",
+    "tier": "FREEMIUM",
+    "category_label": "Foundational",
+    "cover_image_url": "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80",
+    "tags": ["Soil Texture", "pH & Fertility"],
+    "pass_threshold": 70,
+    "base_threshold": 80,
+    "compliance_disclaimer": "Attests to facilitator-verified practical competency; not a nationally accredited NQF qualification.",
+    "lessons": [
+      {
+        "order_index": 1,
+        "title": "Jar Sedimentation & Ribbon Soil Texture Tests",
+        "content_markdown": "## Reading Sand, Silt & Clay On-Site\nUse a clear glass jar and water to measure soil texture fractions in 24 hours without lab equipment.",
+        "video_url": null
+      },
+      {
+        "order_index": 2,
+        "title": "Soil Structure, Organic Matter & Living Microbes",
+        "content_markdown": "## Building Crumb Structure\nHow organic matter improves both sandy drainage retention and heavy clay aeration.",
+        "video_url": null
+      }
+    ],
+    "rubric_criteria": [
+      {
+        "criterion_code": "jar_test_photo",
+        "label": "Settled Jar Soil Texture Photo",
+        "max_points": 50,
+        "observable_standard": "Clear photo showing sand, silt, and clay layers with estimated percentages."
+      },
+      {
+        "criterion_code": "amendment_plan",
+        "label": "Soil Amendment Recommendation",
+        "max_points": 50,
+        "observable_standard": "Matches compost and mulching rate to observed soil texture."
+      }
+    ]
+  }
+]
+
