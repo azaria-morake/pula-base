@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -11,7 +12,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import AsyncSessionLocal, Base, engine
@@ -205,7 +206,20 @@ async def _upsert_user(
     return user
 
 
-async def seed_database(db: AsyncSession) -> dict[str, Any]:
+async def seed_database(
+    db: AsyncSession, *, if_empty: bool = False
+) -> dict[str, Any]:
+    if if_empty:
+        existing_courses = (
+            await db.execute(select(func.count()).select_from(Course))
+        ).scalar_one()
+        if existing_courses > 0:
+            return {
+                "skipped": True,
+                "reason": "database_already_seeded",
+                "courses_present": existing_courses,
+            }
+
     curriculum_data = _load_json_with_fallback(
         "curriculum.seed.json", FALLBACK_CURRICULUM
     )
@@ -506,17 +520,30 @@ async def seed_database(db: AsyncSession) -> dict[str, Any]:
     }
 
 
-async def main() -> None:
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Seed pulaBase curriculum, rubrics, and demo accounts."
+    )
+    parser.add_argument(
+        "--if-empty",
+        action="store_true",
+        help="Only seed when the courses table is empty (safe for every container boot).",
+    )
+    return parser.parse_args()
+
+
+async def main(if_empty: bool = False) -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
     async with AsyncSessionLocal() as session:
-        summary = await seed_database(session)
+        summary = await seed_database(session, if_empty=if_empty)
 
     await engine.dispose()
     print("pulaBase seed complete:", json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    cli_args = _parse_args()
+    asyncio.run(main(if_empty=cli_args.if_empty))
 

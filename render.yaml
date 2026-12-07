@@ -1,0 +1,40 @@
+# Render Blueprint for pulaBase Backend (SQLite Route)
+# Phase 1 (default below): Free tier — zero external DB that can pause/expire while idle.
+# Phase 2 (when real user testing starts): Change `plan: free` to `plan: starter`,
+# uncomment the `disk:` block below, and switch DATABASE_URL / LOCAL_UPLOAD_DIR to /var/data.
+
+services:
+  - type: web
+    name: pulabase-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python scripts/seed.py --if-empty && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    # Uncomment when upgrading to `plan: starter` for permanent user-testing persistence:
+    # disk:
+    #   name: pulabase-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      # Phase 1 (Free tier): ./pulabase_dev.db and ./uploads
+      # Phase 2 (Starter + Disk): change to sqlite+aiosqlite:////var/data/pulabase.db and /var/data/uploads
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./pulabase_dev.db
+      - key: LOCAL_UPLOAD_DIR
+        value: ./uploads
+      # Fill these 3 values in Render Dashboard when prompted (e.g. https://your-app.vercel.app):
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_PUBLIC_URL
+        sync: false
+      # Must be a JSON array with no trailing slash, e.g. ["https://your-app.vercel.app"]
+      - key: CORS_ORIGINS
+        sync: false

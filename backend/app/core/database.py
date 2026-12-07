@@ -1,8 +1,10 @@
 from collections.abc import AsyncGenerator
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import JSON, event
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -25,6 +27,11 @@ def build_async_engine(database_url: str) -> AsyncEngine:
     connect_args: dict[str, Any] = {}
     if database_url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+        url_obj = make_url(database_url)
+        if url_obj.database and url_obj.database != ":memory:":
+            Path(url_obj.database).expanduser().resolve().parent.mkdir(
+                parents=True, exist_ok=True
+            )
 
     eng = create_async_engine(
         database_url,
