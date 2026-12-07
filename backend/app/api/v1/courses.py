@@ -19,6 +19,18 @@ from app.schemas.course import (
 
 router = APIRouter(prefix="/courses", tags=["Courses & Curriculum"])
 
+SLUG_ALIASES: dict[str, str] = {
+    "compost-production": "compost-production-organic-fertilisation",
+    "land-ownership-tenure": "understanding-land-ownership-tenure",
+    "introduction-to-agriculture": "intro-to-agriculture",
+}
+
+
+def _resolve_slug(slug: str) -> str:
+    cleaned = slug.strip().lower()
+    return SLUG_ALIASES.get(cleaned, cleaned)
+
+
 
 def _build_enrolment_brief(enr: Enrolment | None) -> LearnerEnrolmentBrief | None:
     if enr is None:
@@ -107,7 +119,7 @@ async def get_course_by_slug(
                 selectinload(Course.lessons),
                 selectinload(Course.rubric_criteria),
             )
-            .where(Course.slug == slug.strip().lower())
+            .where(Course.slug == _resolve_slug(slug))
         )
     ).scalar_one_or_none()
     if course is None:
@@ -165,7 +177,7 @@ async def enrol_in_course(
         await db.execute(
             select(Course)
             .options(selectinload(Course.lessons))
-            .where(Course.slug == slug.strip().lower())
+            .where(Course.slug == _resolve_slug(slug))
         )
     ).scalar_one_or_none()
     if course is None:

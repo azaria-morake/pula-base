@@ -38,7 +38,14 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int = 50
     PRESIGN_EXPIRES_SECONDS: int = 900
 
-    @field_validator("S3_ENDPOINT_URL", "S3_BUCKET_NAME", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY", "S3_PUBLIC_BASE_URL", mode="before")
+    @field_validator(
+        "S3_ENDPOINT_URL",
+        "S3_BUCKET_NAME",
+        "S3_ACCESS_KEY_ID",
+        "S3_SECRET_ACCESS_KEY",
+        "S3_PUBLIC_BASE_URL",
+        mode="before",
+    )
     @classmethod
     def empty_str_to_none(cls, value: str | None) -> str | None:
         if isinstance(value, str) and not value.strip():

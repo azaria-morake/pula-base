@@ -62,6 +62,55 @@ def validate_upload_params(content_type: str, file_size_bytes: int) -> str:
     return ALLOWED_CONTENT_TYPES[normalized_ct]
 
 
+def _build_s3_public_url(asset_key: str) -> str:
+    if settings.S3_PUBLIC_BASE_URL:
+        return f"{settings.S3_PUBLIC_BASE_URL.rstrip('/')}/{asset_key}"
+    if settings.S3_ENDPOINT_URL:
+        return (
+            f"{settings.S3_ENDPOINT_URL.rstrip('/')}/{settings.S3_BUCKET_NAME}/{asset_key}"
+        )
+    return f"https://{settings.S3_BUCKET_NAME}.s3.{settings.S3_REGION}.amazonaws.com/{asset_key}"
+
+
+def store_uploaded_bytes(
+    learner_id: uuid.UUID,
+    filename: str,
+    content_type: str,
+    data: bytes,
+    course_slug: str | None = None,
+) -> tuple[str, str]:
+    """Store multipart proof file bytes to S3 (if configured) or local ./uploads."""
+    ext = validate_upload_params(content_type=content_type, file_size_bytes=len(data))
+    normalized_ct = content_type.strip().lower()
+    slug_segment = _sanitize_segment(course_slug or "field-proof")
+    stem = _sanitize_segment(Path(filename).stem)[:40]
+    asset_key = f"proofs/{learner_id}/{slug_segment}/{uuid.uuid4().hex[:12]}-{stem}.{ext}"
+
+    if settings.s3_enabled:
+        s3_client = boto3.client(
+            "s3",
+            endpoint_url=settings.S3_ENDPOINT_URL,
+            region_name=settings.S3_REGION,
+            aws_access_key_id=settings.S3_ACCESS_KEY_ID,
+            aws_secret_access_key=settings.S3_SECRET_ACCESS_KEY,
+            config=BotoConfig(signature_version="s3v4"),
+        )
+        s3_client.put_object(
+            Bucket=settings.S3_BUCKET_NAME,
+            Key=asset_key,
+            Body=data,
+            ContentType=normalized_ct,
+        )
+        return asset_key, _build_s3_public_url(asset_key)
+
+    base_dir = Path(settings.LOCAL_UPLOAD_DIR).resolve()
+    target_path = (base_dir / asset_key).resolve()
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    target_path.write_bytes(data)
+    public_url = f"{settings.BACKEND_PUBLIC_URL.rstrip('/')}/uploads/{asset_key}"
+    return asset_key, public_url
+
+
 def generate_presigned_upload(
     learner_id: uuid.UUID,
     filename: str,
@@ -69,11 +118,7 @@ def generate_presigned_upload(
     file_size_bytes: int,
     course_slug: str | None = None,
 ) -> PresignedUploadResult:
-    """Generate a time-limited pre-signed PUT URL for direct-to-bucket field uploads.
-
-    Uses S3/R2/Supabase Storage when configured, or falls back seamlessly to a
-    cryptographically signed local upload endpoint during zero-setup local dev.
-    """
+    """Generate a time-limited pre-signed PUT URL for direct-to-bucket field uploads."""
     ext = validate_upload_params(content_type=content_type, file_size_bytes=file_size_bytes)
     normalized_ct = content_type.strip().lower()
     slug_segment = _sanitize_segment(course_slug or "field-proof")
@@ -99,22 +144,11 @@ def generate_presigned_upload(
             },
             ExpiresIn=expires_in,
         )
-        if settings.S3_PUBLIC_BASE_URL:
-            public_url = f"{settings.S3_PUBLIC_BASE_URL.rstrip('/')}/{asset_key}"
-        elif settings.S3_ENDPOINT_URL:
-            public_url = (
-                f"{settings.S3_ENDPOINT_URL.rstrip('/')}/{settings.S3_BUCKET_NAME}/{asset_key}"
-            )
-        else:
-            public_url = (
-                f"https://{settings.S3_BUCKET_NAME}.s3.{settings.S3_REGION}.amazonaws.com/{asset_key}"
-            )
-
         return PresignedUploadResult(
             upload_url=upload_url,
             method="PUT",
             asset_key=asset_key,
-            public_url=public_url,
+            public_url=_build_s3_public_url(asset_key),
             expires_in=expires_in,
             headers={"Content-Type": normalized_ct},
             storage_provider="s3",
@@ -147,4 +181,3 @@ def generate_presigned_upload(
         headers={"Content-Type": normalized_ct},
         storage_provider="local",
     )
-

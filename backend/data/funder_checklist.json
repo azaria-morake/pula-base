@@ -1,72 +1,101 @@
 {
   "OneSEDFA": {
-    "program_name": "OneSEDFA Township & Rural Enterprise Support",
-    "ready": true,
+    "program_name": "Small enterprise development readiness",
+    "ready": false,
     "milestones": [
       {
         "code": "id_certified",
-        "label": "Certified SA ID Copy & Proof of Residence (Thembisa)",
+        "label": "South African ID or permit",
         "completed": true
       },
       {
         "code": "basic_competency",
-        "label": "pulaBase Merit Score >= 80% & Verified Practical Portfolio",
+        "label": "Business plan & verified practical portfolio",
         "completed": true
       },
       {
-        "code": "enterprise_plan",
-        "label": "12-Week Crop Costing & Cashflow Sheet",
+        "code": "proof_of_address",
+        "label": "Proof of address (Thembisa)",
+        "completed": false
+      },
+      {
+        "code": "bank_confirmation",
+        "label": "Recent bank confirmation",
         "completed": false
       }
     ]
   },
   "NYDA": {
-    "program_name": "NYDA Grant Programme (Youth Agro-Enterprise)",
-    "ready": true,
+    "program_name": "Youth business support",
+    "ready": false,
     "milestones": [
       {
         "code": "youth_verification",
-        "label": "Youth Eligibility (18–35) & Pitch Readiness",
+        "label": "Age eligibility confirmed (18–35)",
         "completed": true
       },
       {
         "code": "qr_portfolio",
-        "label": "Publicly Verifiable QR Competency Certificates",
-        "completed": true
-      }
-    ]
-  },
-  "GEP": {
-    "program_name": "Gauteng Enterprise Propeller (Township Agribusiness)",
-    "ready": false,
-    "milestones": [
-      {
-        "code": "gauteng_site",
-        "label": "Verified Thembisa Growing Plot & Tenure Memorandum",
+        "label": "QR competency training certificate",
         "completed": true
       },
       {
-        "code": "coop_or_ptyltd",
-        "label": "CIPC Entity or Cooperative Registration",
+        "code": "concept_note",
+        "label": "Business concept note",
+        "completed": true
+      },
+      {
+        "code": "proof_of_residence",
+        "label": "Proof of residence",
         "completed": false
       }
     ]
   },
-  "Municipal_COA": {
-    "program_name": "Municipal Certificate of Acceptability (Fresh Produce Handling)",
+  "GEP": {
+    "program_name": "Gauteng enterprise support",
     "ready": false,
     "milestones": [
       {
-        "code": "clean_water_wash",
-        "label": "Potable Rinse & Pack Hygiene Protocol",
+        "code": "gauteng_site",
+        "label": "Gauteng residency & growing plot",
         "completed": true
       },
       {
-        "code": "hub_stall_inspection",
-        "label": "Thembisa Base Retail Stall Environmental Health Sign-Off",
+        "code": "coop_or_ptyltd",
+        "label": "CIPC business registration",
+        "completed": false
+      },
+      {
+        "code": "quotations",
+        "label": "Input & equipment cost quotations",
+        "completed": false
+      },
+      {
+        "code": "bank_account",
+        "label": "Business bank account",
+        "completed": true
+      }
+    ]
+  },
+  "Municipal_COA": {
+    "program_name": "Certificate of Acceptability",
+    "ready": false,
+    "milestones": [
+      {
+        "code": "food_premises",
+        "label": "Food rinse & pack premises identified",
+        "completed": true
+      },
+      {
+        "code": "water_quality",
+        "label": "Potable water quality check",
+        "completed": false
+      },
+      {
+        "code": "coa_application",
+        "label": "Municipal COA application form",
         "completed": false
       }
     ]
   }
 }
-

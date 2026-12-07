@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 import uuid
 
 from pydantic import BaseModel
@@ -82,3 +82,55 @@ class PortfolioCertificateItem(BaseModel):
     incubation_eligible: bool
     compliance_disclaimer: str
 
+
+class FrontendAssignmentItem(BaseModel):
+    id: str
+    course: str
+    course_slug: str
+    lesson: str
+    status: Literal["Needs proof", "Under review", "Approved"]
+    due: str
+    description: str
+    feedback_notes: str | None = None
+    media_urls: list[str] = []
+
+
+class FunderMilestoneItem(BaseModel):
+    label: str
+    complete: bool
+
+
+class FrontendFunderItem(BaseModel):
+    name: str
+    description: str
+    progress: int
+    items: list[FunderMilestoneItem]
+
+
+class LearnerProofUploadResponse(BaseModel):
+    uploaded: bool = True
+    submission_id: uuid.UUID
+    course_slug: str
+    course_title: str
+    status: str
+    public_url: str
+
+
+class EligibilityBaseCard(BaseModel):
+    name: str
+    status_tag: str
+    featured: bool
+    description: str
+    next_intake: str | None = None
+    readiness_summary: str | None = None
+    current_status: str | None = None
+
+
+class LearnerEligibilityResponse(BaseModel):
+    learner_status_badge: str
+    rolling_merit_score: float
+    merit_band: str
+    incubation_eligible: bool
+    skills_in_progress: int
+    hub_zone: str
+    bases: list[EligibilityBaseCard]

@@ -78,5 +78,5 @@ cd backend
 .venv/bin/pytest -v
 ```
 
-Covers login/registration, Learner Dashboard UI contract, course tier/search filtering, enrolment, presigned upload + direct `PUT`, practical proof submission, facilitator rubric grading -> QR certificate generation, automated rolling merit & Base-eligibility promotion (`>= 2` verified `BASIC` courses and `>= 80%` score), Agri-Tech AI crop diagnostics, and unauthenticated `/api/v1/verify/{hash}` lookup.
+Covers login/registration, Learner Dashboard UI contract, course tier/search filtering, enrolment, presigned upload + direct `PUT`, practical proof submission, facilitator rubric grading -> QR certificate generation, automated rolling merit & Base-eligibility promotion (`>= 2` verified `BASIC` courses and `>= 80%` score), and unauthenticated `/api/v1/verify/{hash}` lookup.
 

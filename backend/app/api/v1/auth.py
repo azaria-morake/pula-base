@@ -143,7 +143,38 @@ async def login_user(payload: LoginRequest, db: DbSession) -> TokenResponse:
     return TokenResponse(access_token=token, user=_to_user_read(user))
 
 
+@router.post("/demo", response_model=TokenResponse)
+async def demo_learner_session(db: DbSession) -> TokenResponse:
+    """Issue a session token for the seeded demo learner (Thabo Molefe) for frictionless preview."""
+    user = (
+        await db.execute(
+            select(User).where(func.lower(User.email) == "thabo@pulabase.co.za")
+        )
+    ).scalar_one_or_none()
+    if user is None:
+        user = (
+            await db.execute(
+                select(User)
+                .where(User.role == UserRole.LEARNER)
+                .order_by(User.created_at.asc())
+            )
+        ).scalars().first()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Demo learner account not found. Run `python scripts/seed.py` first.",
+        )
+
+    token = create_access_token(
+        subject=str(user.id),
+        role=user.role.value,
+        email=user.email,
+    )
+    return TokenResponse(access_token=token, user=_to_user_read(user))
+
+
 @router.get("/me", response_model=UserRead)
 async def get_me(current_user: CurrentUser) -> UserRead:
     return _to_user_read(current_user)
+
 
